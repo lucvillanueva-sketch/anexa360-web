@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anexa360 · work in progress</title>
+<meta name="description" content="anexa360 · Tecnología para corredores de seguros. Work in progress.">
+<meta property="og:title" content="anexa360">
+<meta property="og:description" content="Tecnología para corredores de seguros. Work in progress.">
+<meta name="theme-color" content="#07080B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2307080B%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%2244%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23FF5B2E%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2226%22%20width%3D%2244%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F2F2F0%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2242%22%20width%3D%2244%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F2F2F0%22%20opacity%3D%22.45%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080B;--ink:#F2F2F0;--acc:#FF5B2E;--mut:rgba(242,242,240,.62);--line:rgba(242,242,240,.14);--glass:rgba(16,17,22,.72)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;overflow-x:hidden}
+#cosmos{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+#labels{position:fixed;inset:0;z-index:1;pointer-events:none}
+#labels span{position:absolute;font:500 12px 'JetBrains Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(7,8,11,.6);backdrop-filter:blur(6px);transform:translate(-50%,-150%);white-space:nowrap;opacity:0}
+.site{position:relative;z-index:2}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s}
+nav.top.solid{background:rgba(7,8,11,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:22px;letter-spacing:-.04em;color:var(--ink);text-decoration:none}.brand b{font-weight:600}.brand em{font-style:normal;font-weight:300;color:var(--mut)}
+.brand svg{width:28px;height:28px;display:block}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font:600 15px Inter,sans-serif;border:none;cursor:pointer;background:var(--acc);color:#0b0b0b;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:wait;transform:none}
+.eyebrow{font:500 12px 'JetBrains Mono',monospace;letter-spacing:2.5px;text-transform:uppercase;color:var(--acc)}
+.chapter{min-height:100vh;display:flex;align-items:center;padding:110px 0}
+.center{text-align:center}.center .wrap{display:flex;flex-direction:column;align-items:center}
+h1{font-size:clamp(44px,8.5vw,116px);line-height:.95;letter-spacing:-.045em;font-weight:600;margin:22px 0 26px;max-width:1050px}
+h2{font-size:clamp(34px,6vw,80px);line-height:.98;letter-spacing:-.04em;font-weight:600;margin:18px 0 20px;max-width:880px}
+.lead{font-size:clamp(17px,1.8vw,21px);line-height:1.55;color:var(--mut);max-width:600px}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;justify-content:center}
+.side-r{margin-left:auto;max-width:560px}.side-l{max-width:560px}
+.hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font:500 11px 'JetBrains Mono',monospace;letter-spacing:2px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:10px}
+.hint i{width:1px;height:44px;background:linear-gradient(var(--acc),transparent);animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips span{font:500 13px 'JetBrains Mono',monospace;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mut);background:rgba(255,255,255,.03);backdrop-filter:blur(8px)}
+.chips span.x{text-decoration:line-through;opacity:.65}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s}.rv.in{opacity:1;transform:none}
+#prog{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:18px}
+#prog a{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:10px;text-decoration:none;color:var(--mut);font:500 16px 'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase}
+#prog a i{width:9px;height:9px;flex:none;border-radius:50%;background:var(--line);transition:all .3s}
+#prog a span{opacity:.5;transition:opacity .3s}
+#prog a.on{color:var(--ink)}#prog a.on i{background:var(--acc);transform:scale(1.5)}#prog a.on span{opacity:1}
+/* pronto */
+#pronto{min-height:125vh;align-items:flex-end;padding-bottom:14vh}
+/* contact */
+#contacto{min-height:100vh}
+.card{width:100%;max-width:620px;margin:34px auto 0;text-align:left;background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:28px;backdrop-filter:blur(18px)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+input,textarea{width:100%;font:400 16px Inter,sans-serif;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+textarea{min-height:120px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.legal{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.5}
+.msg{margin-top:14px;font-size:15px;min-height:22px}
+.msg.ok{color:#3DDC84}.msg.err{color:#FF8A63}
+.mail{margin-top:22px;font-size:15px;color:var(--mut)}.mail a{color:var(--ink)}
+footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px;background:rgba(7,8,11,.85)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:760px){#prog{display:none}.row2{grid-template-columns:1fr}.side-r{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hint i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<nav class="top" id="nav"><div class="wrap"><a class="brand" href="#inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="44" height="12" rx="6" fill="#FF5B2E"/><rect x="10" y="26" width="44" height="12" rx="6" fill="#F2F2F0"/><rect x="10" y="42" width="44" height="12" rx="6" fill="#F2F2F0" opacity=".45"/></svg><span><b>anexa</b><em>360</em></span></a><a class="btn" href="#contacto">Contacto</a></div></nav>
+<div id="prog"></div>
+
+<main class="site">
+<section class="chapter center" id="inicio" data-label="Inicio" style="position:relative"><div class="wrap">
+<p class="eyebrow">Work in progress</p>
+<h1>Toda tu correduría.<br>Un solo universo.</h1>
+<p class="lead">Somos una empresa tecnológica. Estamos construyendo herramientas para mejorar el día a día de la mediación de seguros.</p>
+<div class="cta"><a class="btn" href="#contacto">Contacto</a></div>
+</div><div class="hint">DESLIZA<i></i></div></section>
+
+<section class="chapter center" id="idea" data-label="Idea"><div class="wrap rv">
+<p class="eyebrow">01</p><h2>Menos ruido.</h2>
+</div></section>
+
+<section class="chapter center" id="conexion" data-label="Conexión"><div class="wrap rv">
+<p class="eyebrow">02</p><h2>Más conexión.</h2>
+</div></section>
+
+<section class="chapter center" id="foco" data-label="Foco"><div class="wrap rv">
+<p class="eyebrow">03</p><h2>Más tiempo para lo que importa.</h2>
+</div></section>
+
+<section class="chapter center" id="pronto" data-label="Pronto"><div class="wrap rv">
+<p class="eyebrow">anexa360</p><h2>Muy pronto.</h2>
+</div></section>
+
+<section class="chapter center" id="contacto" data-label="Contacto"><div class="wrap">
+<p class="eyebrow">Contacto</p><h2>¿Hablamos?</h2>
+<p class="lead">Déjanos tus datos y te escribimos.</p>
+<form class="card" id="form" novalidate>
+<div class="row2"><div><label for="f-name">Nombre</label><input id="f-name" name="name" autocomplete="name" required maxlength="120"></div>
+<div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"></div></div>
+<label for="f-company">Empresa <span style="opacity:.6">(opcional)</span></label><input id="f-company" name="company" autocomplete="organization" maxlength="160">
+<label for="f-msg">Mensaje</label><textarea id="f-msg" name="message" required maxlength="3000"></textarea>
+<div class="hp" aria-hidden="true"><label for="f-web">No rellenar</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+<button class="btn" type="submit" id="send" style="margin-top:18px">Enviar</button>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+<p class="legal">Usaremos tus datos únicamente para responder a tu mensaje. No los compartimos con nadie y puedes pedir que los borremos en cualquier momento.</p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 anexa360</span><span>Madrid · España</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const SB_URL='https://woqkgfjxbwbrnnqvjkjp.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndvcWtnZmp4Yndicm5ucXZqa2pwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2NjU2NTMsImV4cCI6MjEwNjI0MTY1M30.cGHtpD5dHGh9J7KxQLcvl89VDnfXsLDleCaiRImS_Vw';
+const S={capas:'<rect x="10" y="10" width="44" height="12" rx="6" fill="ACC"/><rect x="10" y="26" width="44" height="12" rx="6" fill="INK"/><rect x="10" y="42" width="44" height="12" rx="6" fill="INK" opacity=".45"/>'};
+const st={sym:'capas'};
+function C(){return {bg:'#07080B',ink:'#F2F2F0',acc:'#FF5B2E',dark:true}}
+/* ---------- cosmos ---------- */
+const N=3200,H=42;
+let renderer,scene,cam,pts,geo,lines,lgeo,group,ready=false;
+const P={cloud:new Float32Array(N*3),spiral:new Float32Array(N*3),net:new Float32Array(N*3),logo:new Float32Array(N*3)};
+const colLogo=new Float32Array(N*3),isAcc=new Uint8Array(N);
+let pairs=[];const labelNames=[];
+const labelEls=[];const labelHubs=[];
+function rnd(a,b){return a+Math.random()*(b-a)}
+function gauss(){return (Math.random()+Math.random()+Math.random()-1.5)/1.5}
+function buildShapes(){
+ for(let i=0;i<N;i++){
+  const u=Math.random(),v=Math.random(),th=2*Math.PI*u,ph=Math.acos(2*v-1),r=Math.cbrt(Math.random())*110;
+  P.cloud.set([r*Math.sin(ph)*Math.cos(th),r*Math.sin(ph)*Math.sin(th)*.7,r*Math.cos(ph)-20],i*3);
+  const arm=i%3,rr=Math.pow(Math.random(),.7)*62+2,a=rr*.11+arm*2*Math.PI/3+gauss()*.35;
+  P.spiral.set([Math.cos(a)*rr,gauss()*(6-rr*.06),Math.sin(a)*rr],i*3);
+ }
+ const hubs=[];for(let k=0;k<H;k++){const y=1-(k/(H-1))*2,rad=Math.sqrt(1-y*y),t=k*2.39996;hubs.push([Math.cos(t)*rad*40,y*34,Math.sin(t)*rad*40])}
+ for(let i=0;i<N;i++){const h=hubs[i%H];const s=i<H?0:4.2;P.net.set([h[0]+gauss()*s,h[1]+gauss()*s,h[2]+gauss()*s],i*3)}
+ pairs=[];for(let a=0;a<H;a++){const d=hubs.map((h,b)=>[b,(h[0]-hubs[a][0])**2+(h[1]-hubs[a][1])**2+(h[2]-hubs[a][2])**2]).sort((x,y)=>x[1]-y[1]);for(let j=1;j<=3;j++){const b=d[j][0];if(a<b)pairs.push([a,b])}}
+}
+function sampleLogo(cb){
+ const c=C(),img=new Image(),sz=160;
+ img.onload=()=>{const cv=document.createElement('canvas');cv.width=cv.height=sz;const x=cv.getContext('2d');x.drawImage(img,0,0,sz,sz);
+  const d=x.getImageData(0,0,sz,sz).data,pick=[];
+  for(let y=0;y<sz;y+=1)for(let X=0;X<sz;X+=1){const o=(y*sz+X)*4;if(d[o+3]>40)pick.push([X,y,d[o]>128?1:0])}
+  if(!pick.length)return;
+  const ink=new THREE.Color(c.ink),acc=new THREE.Color(c.acc);
+  for(let i=0;i<N;i++){const p=pick[(Math.random()*pick.length)|0];const s=36/sz;
+   P.logo.set([(p[0]-sz/2)*s+gauss()*.25,-(p[1]-sz/2)*s+gauss()*.25,gauss()*1.2],i*3);isAcc[i]=p[2];
+   const col=p[2]?acc:ink;colLogo.set([col.r,col.g,col.b],i*3)}
+  cb&&cb()};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${sz}" height="${sz}">${S[st.sym].replaceAll('INK','#000000').replaceAll('ACC','#FF4400')}</svg>`);
+}
+function dotTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.85)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
+function initCosmos(){
+ if(!window.THREE)return;
+ const cv=document.getElementById('cosmos');
+ renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,1000);cam.position.set(0,0,120);
+ group=new THREE.Group();scene.add(group);
+ buildShapes();
+ geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P.cloud),3));
+ geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(N*3),3));
+ const sizes=new Float32Array(N);for(let i=0;i<N;i++)sizes[i]=i<H?3.2:rnd(.6,1.6);geo.setAttribute('size',new THREE.BufferAttribute(sizes,1));
+ const mat=new THREE.ShaderMaterial({uniforms:{tex:{value:dotTex()},op:{value:1}},vertexShader:`attribute float size;varying vec3 vC;void main(){vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=size*(260./-mv.z);gl_Position=projectionMatrix*mv;}`,fragmentShader:`uniform sampler2D tex;uniform float op;varying vec3 vC;void main(){vec4 t=texture2D(tex,gl_PointCoord);gl_FragColor=vec4(vC,t.a*op);}`,transparent:true,depthWrite:false,vertexColors:true});
+ pts=new THREE.Points(geo,mat);group.add(pts);
+ lgeo=new THREE.BufferGeometry();lgeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pairs.length*6),3));
+ lines=new THREE.LineSegments(lgeo,new THREE.LineBasicMaterial({transparent:true,opacity:0}));group.add(lines);
+ const L=document.getElementById('labels');labelNames.forEach(n=>{const s=document.createElement('span');s.textContent=n;L.appendChild(s);labelEls.push(s)});
+ addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+ renderer.setSize(innerWidth,innerHeight);
+ addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+ ready=true;sampleLogo(()=>{});recolor();requestAnimationFrame(tick);
+}
+let mx=0,my=0,sp=0,t0=performance.now();
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const seg=(p,a,b)=>ease(Math.min(1,Math.max(0,(p-a)/(b-a))));
+const baseCol=new Float32Array(N*3);
+function recolor(){if(!ready)return;const c=C(),ink=new THREE.Color(c.ink),acc=new THREE.Color(c.acc);
+ for(let i=0;i<N;i++){const col=(i<H||Math.random()<.07)?acc:ink;baseCol.set([col.r,col.g,col.b],i*3)}
+ lines.material.color=new THREE.Color(c.acc);pts.material.blending=c.dark?THREE.AdditiveBlending:THREE.NormalBlending;pts.material.needsUpdate=true}
+function tick(now){
+ const t=(now-t0)/1000,docH=document.documentElement.scrollHeight-innerHeight,target=docH>0?scrollY/docH:0;
+ sp+=(target-sp)*.06;
+ const w1=seg(sp,.02,.17),w2=seg(sp,.22,.36),w3=seg(sp,.56,.72);const dim=1-.6*seg(sp,.86,.95);pts.material.uniforms.op.value=dim;
+ const pos=geo.attributes.position.array,col=geo.attributes.color.array;
+ for(let i=0;i<N*3;i++){let v=P.cloud[i]+(P.spiral[i]-P.cloud[i])*w1;v+=(P.net[i]-v)*w2;v+=(P.logo[i]-v)*w3;pos[i]=v;col[i]=baseCol[i]+(colLogo[i]-baseCol[i])*w3}
+ // gentle twinkle drift when not in logo
+ const drift=(1-w3);if(drift>0){for(let i=H;i<N;i+=7){pos[i*3+1]+=Math.sin(t*.6+i)*.25*drift}}
+ geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true;
+ const lp=lgeo.attributes.position.array;pairs.forEach(([a,b],k)=>{for(let j=0;j<3;j++){lp[k*6+j]=pos[a*3+j];lp[k*6+3+j]=pos[b*3+j]}});lgeo.attributes.position.needsUpdate=true;
+ const netW=w2*(1-w3);lines.material.opacity=netW*.55;
+ const spin=(1-w3);group.rotation.y=spin*(t*.05+sp*4)+mx*.25;group.rotation.x=spin*(.35*w1*(1-w2)+my*.2)+my*.12;
+ cam.position.z=120-w2*10*(1-w3)-w3*20;group.position.y=w3*20;
+ renderer.render(scene,cam);
+ // labels
+ const v=new THREE.Vector3();labelHubs.forEach((h,k)=>{v.set(pos[h*3],pos[h*3+1],pos[h*3+2]).applyMatrix4(group.matrixWorld).project(cam);
+  const el=labelEls[k];el.style.left=((v.x+1)/2*innerWidth)+'px';el.style.top=((1-v.y)/2*innerHeight)+'px';el.style.opacity=(v.z<1?netW:0).toFixed(2)});
+ requestAnimationFrame(tick)}
+
+
+// sections nav + reveal
+const chs=[...document.querySelectorAll('.chapter')];
+document.getElementById('prog').innerHTML=chs.map(c=>`<a href="#${c.id}"><span>${c.dataset.label}</span><i></i></a>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('solid',scrollY>40);
+ let k=0;chs.forEach((c,i)=>{if(c.getBoundingClientRect().top<innerHeight*.5)k=i});document.querySelectorAll('#prog a').forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true});
+// form
+const form=document.getElementById('form'),msg=document.getElementById('msg'),send=document.getElementById('send');
+form.addEventListener('submit',async e=>{e.preventDefault();msg.className='msg';
+ const d=Object.fromEntries(new FormData(form));if(d.website){msg.textContent='Gracias.';return}
+ if(!d.name.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim())||d.message.trim().length<5){msg.className='msg err';msg.textContent='Revisa tu nombre, tu email y el mensaje, por favor.';return}
+ send.disabled=true;send.textContent='Enviando…';
+ try{const r=await fetch(SB_URL+'/rest/v1/rpc/contact_submit',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_name:d.name,p_email:d.email,p_company:d.company||'',p_message:d.message,p_source:location.hostname||'local'})});
+  if(r.ok){form.reset();msg.className='msg ok';msg.textContent='¡Gracias! Hemos recibido tu mensaje y te escribiremos pronto.'}
+  else{msg.className='msg err';msg.textContent='No se ha podido enviar. Inténtalo de nuevo en un momento.'}}
+ catch(_){msg.className='msg err';msg.textContent='Sin conexión. Inténtalo de nuevo en un momento.'}
+ send.disabled=false;send.textContent='Enviar'});
+initCosmos();dispatchEvent(new Event('scroll'));
+</script>
+</body>
+</html>
