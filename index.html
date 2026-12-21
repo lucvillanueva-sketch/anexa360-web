@@ -1,229 +1,182 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>anexa360 · work in progress</title>
-<meta name="description" content="anexa360 · Tecnología para corredores de seguros. Work in progress.">
-<meta property="og:title" content="anexa360">
-<meta property="og:description" content="Tecnología para corredores de seguros. Work in progress.">
-<meta name="theme-color" content="#07080B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2307080B%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%2244%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23FF5B2E%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2226%22%20width%3D%2244%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F2F2F0%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2242%22%20width%3D%2244%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23F2F2F0%22%20opacity%3D%22.45%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#07080B;--ink:#F2F2F0;--acc:#FF5B2E;--mut:rgba(242,242,240,.62);--line:rgba(242,242,240,.14);--glass:rgba(16,17,22,.72)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;overflow-x:hidden}
-#cosmos{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
-#labels{position:fixed;inset:0;z-index:1;pointer-events:none}
-#labels span{position:absolute;font:500 12px 'JetBrains Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(7,8,11,.6);backdrop-filter:blur(6px);transform:translate(-50%,-150%);white-space:nowrap;opacity:0}
-.site{position:relative;z-index:2}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-nav.top{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s}
-nav.top.solid{background:rgba(7,8,11,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:22px;letter-spacing:-.04em;color:var(--ink);text-decoration:none}.brand b{font-weight:600}.brand em{font-style:normal;font-weight:300;color:var(--mut)}
-.brand svg{width:28px;height:28px;display:block}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font:600 15px Inter,sans-serif;border:none;cursor:pointer;background:var(--acc);color:#0b0b0b;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--acc)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{opacity:.5;cursor:wait;transform:none}
-.eyebrow{font:500 12px 'JetBrains Mono',monospace;letter-spacing:2.5px;text-transform:uppercase;color:var(--acc)}
-.chapter{min-height:100vh;display:flex;align-items:center;padding:110px 0}
-.center{text-align:center}.center .wrap{display:flex;flex-direction:column;align-items:center}
-h1{font-size:clamp(44px,8.5vw,116px);line-height:.95;letter-spacing:-.045em;font-weight:600;margin:22px 0 26px;max-width:1050px}
-h2{font-size:clamp(34px,6vw,80px);line-height:.98;letter-spacing:-.04em;font-weight:600;margin:18px 0 20px;max-width:880px}
-.lead{font-size:clamp(17px,1.8vw,21px);line-height:1.55;color:var(--mut);max-width:600px}
-.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;justify-content:center}
-.side-r{margin-left:auto;max-width:560px}.side-l{max-width:560px}
-.hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font:500 11px 'JetBrains Mono',monospace;letter-spacing:2px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:10px}
-.hint i{width:1px;height:44px;background:linear-gradient(var(--acc),transparent);animation:drop 2s ease-in-out infinite}
-@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.chips span{font:500 13px 'JetBrains Mono',monospace;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mut);background:rgba(255,255,255,.03);backdrop-filter:blur(8px)}
-.chips span.x{text-decoration:line-through;opacity:.65}
-.rv{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s}.rv.in{opacity:1;transform:none}
-#prog{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:18px}
-#prog a{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:10px;text-decoration:none;color:var(--mut);font:500 16px 'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase}
-#prog a i{width:9px;height:9px;flex:none;border-radius:50%;background:var(--line);transition:all .3s}
-#prog a span{opacity:.5;transition:opacity .3s}
-#prog a.on{color:var(--ink)}#prog a.on i{background:var(--acc);transform:scale(1.5)}#prog a.on span{opacity:1}
-/* pronto */
-#pronto{min-height:125vh;align-items:flex-end;padding-bottom:14vh}
-/* contact */
-#contacto{min-height:100vh}
-.card{width:100%;max-width:620px;margin:34px auto 0;text-align:left;background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:28px;backdrop-filter:blur(18px)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
-input,textarea{width:100%;font:400 16px Inter,sans-serif;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink)}
-input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
-textarea{min-height:120px;resize:vertical}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.legal{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.5}
-.msg{margin-top:14px;font-size:15px;min-height:22px}
-.msg.ok{color:#3DDC84}.msg.err{color:#FF8A63}
-.mail{margin-top:22px;font-size:15px;color:var(--mut)}.mail a{color:var(--ink)}
-footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px;background:rgba(7,8,11,.85)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media (max-width:760px){#prog{display:none}.row2{grid-template-columns:1fr}.side-r{margin-left:0}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hint i{animation:none}}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anexa360 · Lo único que necesitas para llevar tu correduría</title>
+<meta name="description" content="Automatiza el back office de tu correduría. No necesitas nada más. Creado por corredores. Lanzamiento en febrero de 2027.">
+<link rel="canonical" href="https://anexa360.com/">
+<link rel="alternate" hreflang="es" href="https://anexa360.com/">
+<link rel="alternate" hreflang="en" href="https://anexa360.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://anexa360.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anexa360 · Lo único que necesitas para llevar tu correduría">
+<meta property="og:description" content="Automatiza el back office de tu correduría. No necesitas nada más. Creado por corredores. Lanzamiento en febrero de 2027.">
+<meta property="og:url" content="https://anexa360.com/">
+<meta property="og:image" content="https://anexa360.com/assets/og-es.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<canvas id="cosmos" aria-hidden="true"></canvas>
-<div id="labels" aria-hidden="true"></div>
-<nav class="top" id="nav"><div class="wrap"><a class="brand" href="#inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="44" height="12" rx="6" fill="#FF5B2E"/><rect x="10" y="26" width="44" height="12" rx="6" fill="#F2F2F0"/><rect x="10" y="42" width="44" height="12" rx="6" fill="#F2F2F0" opacity=".45"/></svg><span><b>anexa</b><em>360</em></span></a><a class="btn" href="#contacto">Contacto</a></div></nav>
-<div id="prog"></div>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="logo" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><g stroke="#111214"><circle cx="30" cy="70" r="25"/><path d="M55 45V95M68 95V45M68 70A25 25 0 0 1 118 70V95M131 70H166M131 95H174M187 45L235 95M235 45L187 95"/><circle cx="273" cy="70" r="25"/><path d="M298 45V95"/></g><path d="M131 45H174" stroke="#FF5B2E"/><g stroke="#8A8B90"><path d="M311 57.5A15 12.5 0 1 1 326 70A15 12.5 0 1 1 311 82.5"/><circle cx="372" cy="77" r="18"/><path d="M380 45L356.4 68"/><ellipse cx="422" cy="70" rx="19" ry="25"/></g></g></defs></svg>
+<div class="bar"><i></i>Lanzamiento en febrero de 2027 · <a href="#contacto">Pide una demo</a></div>
+<header><div class="w">
+<a href="index.html" aria-label="anexa360, inicio"><svg class="logo" viewBox="-2 38 450 64" aria-hidden="true"><use href="#logo"/></svg></a>
+<nav class="d" aria-label="Principal"><div class="dd"><button type="button" aria-expanded="false" aria-controls="mp">Producto<svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div id="mp"><a href="clientes-y-polizas.html">Clientes y pólizas<small>Una ficha por persona, siempre al día</small></a><a href="recibos-y-cobros.html">Recibos y cobros<small>Remesas SEPA y devoluciones resueltas</small></a><a href="comisiones-y-cierre.html">Comisiones y cierre<small>Lo pactado frente a lo pagado</small></a><a href="siniestros.html">Siniestros<small>Todo el expediente en una página</small></a><a href="colaboradores.html">Colaboradores<small>Su cartera y sus liquidaciones</small></a><a href="venta.html">Venta<small>De la oportunidad a la póliza</small></a><a href="mensajes.html">Mensajes<small>WhatsApp y correo en cada ficha</small></a><a href="rentabilidad.html">Rentabilidad<small>Márgenes, crecimiento y previsión</small></a><a class="all" href="producto.html">Ver todo el producto</a></div></div><a href="agentes.html">Agentes</a><a href="integraciones.html">Integraciones</a><a href="planes.html">Planes</a><a href="cambio.html">Cambiar de sistema</a><a href="seguridad.html">Seguridad</a></nav>
+<span class="lang d"><b>ES</b> | <a href="en/index.html" lang="en" hreflang="en">EN</a></span>
+<a class="btn" href="#contacto">Pide una demo</a>
+<details class="menu"><summary aria-label="Menú"><svg width="18" height="12" viewBox="0 0 18 12" stroke="#111214" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1H17M1 6H17M1 11H17"/></svg></summary><nav aria-label="Menú móvil"><a href="producto.html">Producto</a><div class="sub"><a href="clientes-y-polizas.html">Clientes y pólizas</a><a href="recibos-y-cobros.html">Recibos y cobros</a><a href="comisiones-y-cierre.html">Comisiones y cierre</a><a href="siniestros.html">Siniestros</a><a href="colaboradores.html">Colaboradores</a><a href="venta.html">Venta</a><a href="mensajes.html">Mensajes</a><a href="rentabilidad.html">Rentabilidad</a></div><a href="agentes.html">Agentes</a><a href="integraciones.html">Integraciones</a><a href="planes.html">Planes</a><a href="cambio.html">Cambiar de sistema</a><a href="seguridad.html">Seguridad</a><a href="contacto.html">Contacto</a><span class="lang"><b>ES</b> | <a href="en/index.html" lang="en" hreflang="en">EN</a></span></nav></details>
+</div></header>
 
-<main class="site">
-<section class="chapter center" id="inicio" data-label="Inicio" style="position:relative"><div class="wrap">
-<p class="eyebrow">Work in progress</p>
-<h1>Toda tu correduría.<br>Un solo universo.</h1>
-<p class="lead">Somos una empresa tecnológica. Estamos construyendo herramientas para mejorar el día a día de la mediación de seguros.</p>
-<div class="cta"><a class="btn" href="#contacto">Contacto</a></div>
-</div><div class="hint">DESLIZA<i></i></div></section>
-
-<section class="chapter center" id="idea" data-label="Idea"><div class="wrap rv">
-<p class="eyebrow">01</p><h2>Menos ruido.</h2>
+<main id="contenido">
+<div class="first"><section class="hero"><div class="w">
+<h1>Lo único que necesitas para llevar tu correduría. <span class="soft">Mejor que nunca.</span></h1>
+<p>Los agentes hacen el trabajo repetido por ti, mejor y más rápido que a mano. Tú solo das el visto bueno.</p>
+<div class="cta"><a class="btn" href="#contacto">Pide una demo</a><a class="btn o" href="producto.html">Ver el producto</a></div>
 </div></section>
 
-<section class="chapter center" id="conexion" data-label="Conexión"><div class="wrap rv">
-<p class="eyebrow">02</p><h2>Más conexión.</h2>
+<!-- Pantalla de la aplicación: tres vistas que se cambian desde el menú -->
+<div class="stage"><div class="w">
+<div class="app">
+<div class="side" role="tablist" aria-label="Pantallas de ejemplo">
+<svg viewBox="0 0 100 100" width="32" height="32" style="margin:0 8px" aria-hidden="true"><rect x="1" y="1" width="98" height="98" rx="23" fill="#fff" stroke="#E2E2DE" stroke-width="2"/><g stroke-width="10" stroke-linecap="round"><path d="M28 30H72" stroke="#FF5B2E"/><path d="M28 50H64M28 70H72" stroke="#111214"/></g></svg>
+<button role="tab" id="t0" aria-controls="v0" aria-selected="true" style="margin-top:16px">Panel de negocio</button>
+<small>Recibos y cobros</small><button role="tab" id="t1" aria-controls="v1" aria-selected="false">Recibos con atención <em>4</em></button><span class="l">Cobros por banco</span>
+<small>Comisiones</small><button role="tab" id="t2" aria-controls="v2" aria-selected="false">Comprobación <em>2</em></button><span class="l">Liquidaciones</span>
+<small>Cartera</small><button role="tab" id="t3" aria-controls="v3" aria-selected="false">Siniestros <em>5</em></button><span class="l">Pólizas</span>
+<small>Informes</small><span class="l">Rentabilidad</span>
+</div>
+<div class="main">
+<div id="v0" role="tabpanel" aria-labelledby="t0"><div class="ph0"><h3>Panel de negocio</h3><div class="seg" id="per"><button aria-pressed="true">12 meses</button><button aria-pressed="false">Trimestre</button><button aria-pressed="false">Mes</button></div></div>
+<div class="kp k4"><div><b id="k0">352.400 €</b>Ingresos</div><div><b id="k1">52.400 €</b>Margen</div><div><b id="k2">+12,9 %</b>Crecimiento</div><div><b id="k3">2.148</b>Pólizas en vigor</div></div>
+<div class="dash"><div class="box"><div class="lg"><b>Ingresos por mes</b><span><i></i>Este año</span><span><i class="g"></i>Año anterior</span></div><svg id="line" viewBox="0 0 560 330" role="img" aria-label="Ingresos por mes, este año por encima del anterior"></svg></div>
+<div class="box"><b>Ahora mismo</b><ul id="feed"></ul></div></div></div>
+<div id="v1" role="tabpanel" aria-labelledby="t1" hidden><h3>Recibos que necesitan atención</h3><p>Cada recibo dice qué ha pasado y cuál es el siguiente paso.</p>
+<div class="kp"><div><b>4</b>Por resolver</div><div><b>1.240 €</b>Importe total</div><div><b>2</b>Devueltos</div></div>
+<table><thead><tr><th>Cliente</th><th class="hide">Motivo</th><th class="n">Importe</th><th class="hide">Desde</th><th class="n">Siguiente paso</th></tr></thead><tbody>
+<tr><td>Lucía Martín<small>Hogar · Aseguradora Norte</small></td><td class="hide"><span class="b bad">Devuelto</span></td><td class="n">312,40 €</td><td class="hide">12 ene</td><td class="n"><span class="act k">Volver a cobrar</span></td></tr>
+<tr><td>Talleres Demo S.L.<small>Flota · Aseguradora Sur</small></td><td class="hide"><span class="b bad">Devuelto</span></td><td class="n">684,10 €</td><td class="hide">14 ene</td><td class="n"><span class="act">Llamar</span></td></tr>
+<tr><td>Andrés Vidal<small>Auto · Aseguradora Norte</small></td><td class="hide"><span class="b warn">Falta el mandato</span></td><td class="n">158,90 €</td><td class="hide">15 ene</td><td class="n"><span class="act">Pedir mandato</span></td></tr>
+<tr><td>Nuria Campos<small>Salud · Aseguradora Este</small></td><td class="hide"><span class="b warn">Cuenta no válida</span></td><td class="n">84,60 €</td><td class="hide">16 ene</td><td class="n"><span class="act">Corregir</span></td></tr></tbody></table></div>
+<div id="v2" role="tabpanel" aria-labelledby="t2" hidden><h3>Comprobación de comisiones</h3><p>Lo acordado frente a lo que paga la aseguradora, recibo a recibo.</p>
+<div class="kp"><div><b>428</b>Revisados</div><div><b>426</b>Coinciden</div><div><b>2</b>Por decidir</div></div>
+<table><thead><tr><th>Recibo</th><th class="n hide">Prima neta</th><th class="n">Acordada</th><th class="n">Informada</th><th class="n">Resultado</th></tr></thead><tbody>
+<tr><td>20418<small>Aseguradora Norte</small></td><td class="n hide">640,00 €</td><td class="n">96,00 €</td><td class="n">63,60 €</td><td class="n"><span class="b bad">-32,40 €</span></td></tr>
+<tr><td>20422<small>Aseguradora Sur</small></td><td class="n hide">410,00 €</td><td class="n">61,50 €</td><td class="n">61,50 €</td><td class="n"><span class="b ok">Coincide</span></td></tr>
+<tr><td>20431<small>Aseguradora Este</small></td><td class="n hide">275,00 €</td><td class="n">33,00 €</td><td class="n">33,00 €</td><td class="n"><span class="b ok">Coincide</span></td></tr>
+<tr><td>20440<small>Aseguradora Norte</small></td><td class="n hide">820,00 €</td><td class="n">123,00 €</td><td class="n">102,50 €</td><td class="n"><span class="b bad">-20,50 €</span></td></tr></tbody></table></div>
+<div id="v3" role="tabpanel" aria-labelledby="t3" hidden><h3>Siniestros</h3><p>Qué espera cada siniestro y desde cuándo.</p>
+<div class="kp"><div><b>18</b>Abiertos</div><div><b>5</b>Por atender</div><div><b>9</b>Con perito</div></div>
+<table><thead><tr><th>Siniestro</th><th class="hide">Estado</th><th class="hide">Última noticia</th><th class="n">Siguiente paso</th></tr></thead><tbody>
+<tr><td>Daños por agua<small>Lucía Martín · Hogar</small></td><td class="hide"><span class="b warn">Falta un documento</span></td><td class="hide">Hoy</td><td class="n"><span class="act k">Pedir factura</span></td></tr>
+<tr><td>Golpe en aparcamiento<small>Andrés Vidal · Auto</small></td><td class="hide"><span class="b">Perito asignado</span></td><td class="hide">Ayer</td><td class="n"><span class="act">Ver</span></td></tr>
+<tr><td>Rotura de luna<small>Talleres Demo S.L. · Flota</small></td><td class="hide"><span class="b ok">Pagado</span></td><td class="hide">14 ene</td><td class="n"><span class="act">Cerrar</span></td></tr>
+<tr><td>Robo en local<small>Nuria Campos · Comercio</small></td><td class="hide"><span class="b bad">9 días sin respuesta</span></td><td class="hide">7 ene</td><td class="n"><span class="act">Llamar</span></td></tr></tbody></table></div>
+</div></div>
+<p class="sample">Pantallas ilustrativas de Anexa360 con datos inventados.</p>
+</div></div>
+
+</div>
+
+<section class="ins"><div class="w"><p>Preparado para recibir los datos de las aseguradoras con las que ya trabajas</p>
+<ul><li><img src="img/logos/mapfre.svg" alt="Mapfre" style="height:34px"></li><li><img src="img/logos/allianz.svg" alt="Allianz" style="height:40px"></li><li><img src="img/logos/axa.svg" alt="AXA" style="height:50px"></li><li><img src="img/logos/zurich.svg" alt="Zurich" style="height:56px"></li><li><img src="img/logos/occident.svg" alt="Occident" style="height:36px"></li><li><img src="img/logos/generali.svg" alt="Generali" style="height:34px"></li><li><img src="img/logos/reale.png" alt="Reale Seguros" style="height:44px"></li><li><img src="img/logos/helvetia.svg" alt="Helvetia" style="height:38px"></li><li><img src="img/logos/mutua.svg" alt="Mutua Madrileña" style="height:34px"></li><li><img src="img/logos/sanitas.svg" alt="Sanitas" style="height:36px"></li></ul></div></section>
+
+<section class="s times" id="tiempo"><div class="w">
+<div class="head"><h2>Lo que era un día, <span class="soft">ahora son dos clics</span></h2><p>Mejor que a mano y sin perseguir a nadie. Tu equipo solo revisa y aprueba.</p></div>
+<div class="tm anim"><article style="--w:4%;--d:0s"><h3>Cuadrar las liquidaciones del mes</h3><p>Línea a línea, con cada aseguradora</p><div class="was"><small>A mano</small><b>1 día</b></div><div class="tb"><i></i></div><div class="now"><small>Con Anexa360</small><b>2 clics</b></div></article><article style="--w:6%;--d:0.25s"><h3>Registrar un siniestro</h3><p>Con sus fotos y documentos</p><div class="was"><small>A mano</small><b>2 horas</b></div><div class="tb"><i></i></div><div class="now"><small>Con Anexa360</small><b>5 min</b></div></article><article style="--w:5%;--d:0.5s"><h3>Preparar la remesa</h3><p>Con cuentas y mandatos comprobados</p><div class="was"><small>A mano</small><b>1 mañana</b></div><div class="tb"><i></i></div><div class="now"><small>Con Anexa360</small><b>5 min</b></div></article><article style="--w:7%;--d:0.75s"><h3>Abrir una oportunidad</h3><p>Con el siguiente paso ya puesto</p><div class="was"><small>A mano</small><b>20 min</b></div><div class="tb"><i></i></div><div class="now"><small>Con Anexa360</small><b>1 min</b></div></article></div>
+<p class="tn">Tiempos orientativos. Dependen del tamaño de cada correduría.</p>
 </div></section>
 
-<section class="chapter center" id="foco" data-label="Foco"><div class="wrap rv">
-<p class="eyebrow">03</p><h2>Más tiempo para lo que importa.</h2>
+<section class="s sor" id="sistema"><div class="w">
+<div class="head"><h2>El sistema central de tu correduría, <span class="soft">con agentes que trabajan dentro</span></h2><p>Cada dato vive en un solo sitio y está unido a los demás. Los agentes se mueven entre ellos, preparan el trabajo y te piden el visto bueno.</p></div>
+<div id="sor" class="so" aria-hidden="true"><div class="ti"><b>Clientes</b><small>1.320 fichas</small></div><div class="ti"><b>Pólizas</b><small>2.148 en vigor</small></div><div class="ti"><b>Recibos</b><small>4 por resolver</small></div><div class="ti"><b>Comisiones</b><small>2 diferencias</small></div><div class="ti"><b>Siniestros</b><small>5 por atender</small></div><div class="ti"><b>Mensajes</b><small>3 por contestar</small></div><div class="ti"><b>Colaboradores</b><small>4 activos</small></div><div class="ti"><b>Contabilidad</b><small>Enero, listo</small></div></div>
 </div></section>
 
-<section class="chapter center" id="pronto" data-label="Pronto"><div class="wrap rv">
-<p class="eyebrow">anexa360</p><h2>Muy pronto.</h2>
+<!-- Todo conectado: el dibujo lo construye el script del final -->
+<section class="s" id="conexiones" style="padding-top:60px"><div class="w">
+<div class="head"><h2>Todo lo que llega, <span class="soft">conectado y en su sitio</span></h2><p>Los datos de tus aseguradoras por CIMA y TIREA, WhatsApp, el correo y tus agentes acaban en el recibo o el siniestro que les toca. Y la contabilidad sale hecha, lista para Holded o tu programa contable.</p><p style="font-size:17px"><a class="lnk" href="integraciones.html">Ver las integraciones</a></p></div>
+<div class="net warm"><svg id="net" role="img" aria-label="CIMA, TIREA, WhatsApp, Google, Outlook y tus agentes entran en Anexa360 y salen ordenados en pólizas, recibos, siniestros, comisiones, rentabilidad y contabilidad"></svg>
+<div class="story"><span id="sa">Foto por WhatsApp</span><svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="#FF5B2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5H20M16 1L20 5L16 9"/></svg><b id="sb">Añadida al siniestro de Lucía Martín</b></div></div>
+<p class="with">Se integra con las herramientas que ya usas</p><ul class="apps"><li><img src="img/logos/tirea.png" alt="">TIREA</li><li><img src="img/logos/holded.png" alt="">Holded</li><li><img src="img/logos/sage.svg" alt="">Sage</li><li><img src="img/logos/whatsapp.svg" alt="">WhatsApp</li><li><img src="img/logos/gmail.svg" alt="">Gmail</li><li><img src="img/logos/google.svg" alt="">Google</li><li><img src="img/logos/gcalendar.svg" alt="">Google Calendar</li><li><img src="img/logos/gdrive.svg" alt="">Google Drive</li><li><img src="img/logos/microsoft.svg" alt="">Microsoft</li><li><img src="img/logos/outlook.svg" alt="">Outlook</li><li><img src="img/logos/teams.svg" alt="">Teams</li><li><img src="img/logos/excel.svg" alt="">Excel</li></ul>
 </div></section>
 
-<section class="chapter center" id="contacto" data-label="Contacto"><div class="wrap">
-<p class="eyebrow">Contacto</p><h2>¿Hablamos?</h2>
-<p class="lead">Déjanos tus datos y te escribimos.</p>
-<form class="card" id="form" novalidate>
-<div class="row2"><div><label for="f-name">Nombre</label><input id="f-name" name="name" autocomplete="name" required maxlength="120"></div>
-<div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"></div></div>
-<label for="f-company">Empresa <span style="opacity:.6">(opcional)</span></label><input id="f-company" name="company" autocomplete="organization" maxlength="160">
-<label for="f-msg">Mensaje</label><textarea id="f-msg" name="message" required maxlength="3000"></textarea>
-<div class="hp" aria-hidden="true"><label for="f-web">No rellenar</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
-<button class="btn" type="submit" id="send" style="margin-top:18px">Enviar</button>
-<p class="msg" id="msg" role="status" aria-live="polite"></p>
-<p class="legal">Usaremos tus datos únicamente para responder a tu mensaje. No los compartimos con nadie y puedes pedir que los borremos en cualquier momento.</p>
-</form>
+<section class="made"><div class="w"><h2>El primer sistema agéntico <span class="soft">creado por corredores</span></h2><p>Lo hacen personas que conocen el trabajo por dentro: el recibo devuelto, la comisión que no cuadra, el cliente que escribe por tres sitios a la vez.</p></div></section>
+
+<section class="s up" id="rentabilidad"><div class="w">
+<div class="head"><h2>La rentabilidad de tu correduría, <span class="soft">siempre a la vista</span></h2><p>Qué ramos, compañías, colaboradores y clientes te dejan margen, cuáles se lo comen y cuánto creces.</p><p style="font-size:17px"><a class="lnk" href="rentabilidad.html">Ver los informes</a></p></div>
+<div class="prof warm"><div class="win pf" id="pf">
+<div class="kp k4"><div><b>352.400 €</b>Ingresos, 12 meses</div><div><b>300.000 €</b>Costes</div><div><b>52.400 €</b>Margen · 14,9 %</div><div><b>+12,9 %</b>Crecimiento</div></div>
+<div class="pg2"><div><div class="ph0"><b>Margen por</b><div class="seg" id="dim"><button aria-pressed="true">Ramo</button><button aria-pressed="false">Compañía</button><button aria-pressed="false">Colaborador</button><button aria-pressed="false">Cliente</button></div></div><div id="bars"></div><p class="tg"><i></i>Tu margen objetivo: 12 %</p></div>
+<div><div class="lg"><b>Ingresos por mes, en euros</b><span><i></i>Este año</span><span><i class="g"></i>Año anterior</span></div><svg id="cols" viewBox="0 0 480 262" role="img" aria-label="Ingresos de cada mes comparados con el año anterior, un 12,9 por ciento más en total"></svg></div></div>
+</div></div></div></section>
+
+<section class="s up" id="producto"><div class="w">
+<div class="head"><h2>Automatiza el back office <span class="soft">de tu correduría</span></h2><p>Anexa360 hace el trabajo repetido. Tu equipo decide.</p></div>
+<div class="grid">
+<article class="c anim c7"><div class="t"><h3>Comprueba cada comisión pactada</h3><p>Cada recibo se compara con la comisión acordada. Cada diferencia aparece con un botón para reclamarla.</p><a class="more" href="comisiones-y-cierre.html">Ver más</a></div>
+<div class="win off scan"><table><thead><tr><th>Recibo</th><th class="n">Acordada</th><th class="n">Pagada</th><th></th></tr></thead><tbody><tr><td>20418<small>Aseguradora Norte</small></td><td class="n">96,00 €</td><td class="n" style="color:var(--bad)">63,60 €</td><td class="n"><span class="act k">Reclamar</span></td></tr><tr><td>20422<small>Aseguradora Sur</small></td><td class="n">61,50 €</td><td class="n">61,50 €</td><td class="n"><span class="b ok">Coincide</span></td></tr><tr><td>20431<small>Aseguradora Este</small></td><td class="n">33,00 €</td><td class="n">33,00 €</td><td class="n"><span class="b ok">Coincide</span></td></tr></tbody></table></div></article>
+<article class="c anim c5"><div class="t"><h3>Sigue cada siniestro en una línea</h3><p>Documentos, tareas y noticias de la aseguradora, en orden.</p><a class="more" href="siniestros.html">Ver más</a></div>
+<div class="win in"><ul class="tl"><li>Siniestro abierto<small>8 ene · Daños por agua</small></li><li>Perito asignado<small>10 ene · Noticia de la aseguradora</small></li><li class="x"><b>Falta la factura del fontanero</b><small>Hoy · Siguiente paso</small></li></ul></div></article>
+<article class="c anim c5 warm"><div class="t"><h3>No pierdas de vista un recibo devuelto</h3><p style="color:#4c3b30">Cada devolución llega con su siguiente paso, y las remesas SEPA se preparan con los datos validados.</p><a class="more" href="recibos-y-cobros.html">Ver más</a></div>
+<div class="win in"><div class="row"><span>Lucía Martín<br><small>Hogar · 312,40 €</small></span><span class="sw2"><span class="b ok">Cobrado</span><span class="b bad">Devuelto</span></span></div><div class="row ln"><span>Volver a cobrar<br><small>5 de febrero</small></span><span class="b ok">Mandato válido</span></div></div></article>
+<article class="c anim c7"><div class="t"><h3>Una ficha por persona, sin duplicados</h3><p>Los duplicados se detectan, se explican y se unen con un clic. Y se puede deshacer.</p><a class="more" href="clientes-y-polizas.html">Ver más</a></div>
+<div class="merge"><div><div class="win">Lucía Martín<small>Auto · 2 pólizas</small></div><div class="win">Lucia Martin G.<small>Hogar · Mismo NIF</small></div></div><svg viewBox="0 0 48 120" fill="none" stroke="#FF5B2E" stroke-width="2" aria-hidden="true"><path d="M4 26C30 26 18 60 44 60M4 94C30 94 18 60 44 60" class="dash"/></svg><div class="win"><b style="font-size:17px">Lucía Martín</b><small>Una sola ficha</small><div class="row"><span>Pólizas</span><b>3</b></div><div class="row ln"><span>Recibos</span><b>8</b></div><div class="row ln"><span>Siniestros</span><b>1</b></div></div></div></article>
+<article class="c anim c6"><div class="t"><h3>Cierra el mes con las cuentas claras</h3><p>Las liquidaciones de las aseguradoras se casan línea a línea, y las de tus colaboradores salen con su factura.</p><a class="more" href="comisiones-y-cierre.html">Ver más</a></div>
+<div class="win in"><div class="row"><b>Liquidaciones de enero</b><span class="b">3 aseguradoras</span></div><div class="row"><span>Aseguradora Norte</span><span class="b ok">Cuadra</span></div><div class="pg"><i style="width:100%"></i></div><div class="row"><span>Aseguradora Sur</span><span class="b ok">Cuadra</span></div><div class="pg"><i style="width:100%"></i></div><div class="row"><span>Aseguradora Este</span><span class="b warn">2 líneas por revisar</span></div><div class="pg"><i class="o" style="width:86%"></i></div></div></article>
+<article class="c anim c6 sand"><div class="t"><h3>Tus colaboradores, sin llamar a la oficina</h3><p>Cada uno ve su cartera, sus siniestros y lo que se le debe. Solo lo suyo.</p><a class="more" href="colaboradores.html">Ver más</a></div>
+<div class="ph"><h4>Mi zona</h4><div><small>Mi cartera</small><b>128 pólizas</b></div><div><small>Oportunidades abiertas</small><b>4</b></div><div><small>Liquidación de enero</small><b>642,18 €</b> <span class="b ok">Pagada</span></div></div></article>
+</div></div></section>
+
+<section class="s up" id="agentes"><div class="w">
+<div class="head"><h2>Aseguramos tu dato, <span class="soft">ejecutamos tareas</span></h2><p>Una capa de agentes sobre los datos de tu correduría. Pides algo, el agente sigue los pasos y se detiene donde hace falta tu visto bueno.</p><p style="font-size:17px"><a class="lnk" href="agentes.html">Conocer los agentes</a></p></div>
+<div class="agents">
+<div class="flow warm"><div class="win" id="flow"><p class="ask">Revisa las liquidaciones de enero y prepara las reclamaciones</p>
+<ul class="st"><li><i>✓</i><span>Leer las liquidaciones</span><small>3 ficheros</small></li><li><i>✓</i><span>Comparar con lo acordado</span><small>428 recibos</small></li><li><i>✓</i><span>Separar las diferencias</span><small>2 encontradas</small></li><li><i>✓</i><span>Redactar las reclamaciones</span><small>2 borradores</small></li></ul>
+<div class="okb"><b>Necesita tu visto bueno</b><p>2 reclamaciones a Aseguradora Norte por 52,90 €.</p><div><span class="act k">Aprobar y enviar</span><span class="act">Revisar antes</span></div></div></div></div>
+<div class="col"><div class="mini"><h3>Conexión MCP</h3><p>Conecta tu propio asistente de IA a Anexa360, con los permisos de tu usuario.</p><pre><b>Tú</b>  ¿Qué recibos siguen devueltos?
+<b>IA</b>  Hay 2, por 996,50 €. El más
+    antiguo es el de Lucía Martín.</pre></div>
+<div class="mini"><h3>API</h3><p>Para equipos técnicos que quieren conectar sus propias herramientas.</p><pre><b>GET</b> /recibos?estado=devuelto
+<b>200</b> { "total": 2, "importe": "996.50" }</pre></div></div>
+</div></div></section>
+
+<section class="s people" id="planes"><div class="w">
+<div class="head"><h2>Empieza por lo básico. <span class="soft">Sube de nivel cuando quieras.</span></h2><p>Tres niveles sobre la misma base. Tus datos no se mueven cuando pasas de uno a otro.</p><p style="font-size:17px"><a class="lnk" href="planes.html">Comparar los planes</a></p></div>
+<div class="pp tiers">
+<article><img src="img/oficina.jpg" alt="Una profesional trabaja con su portátil" loading="lazy"><div><small>Nivel 1</small><h3>Esencial</h3><p>Todo lo que hace falta para llevar la correduría cada día.</p><ul><li>Clientes, pólizas, recibos y siniestros</li><li>WhatsApp y correo en la ficha</li><li>Comisiones y cierre de mes</li><li>Rentabilidad, informes y colaboradores</li></ul><a class="btn o" href="#contacto">Pide una demo</a></div></article>
+<article class="top"><img src="img/asesora.jpg" alt="Dos mujeres miran una tableta en una mesa de reuniones" loading="lazy"><div><small>Nivel 2</small><h3>Con agentes</h3><p>Todo lo de Esencial, con agentes que preparan el trabajo de tu equipo.</p><ul><li>Reclamaciones y correos ya redactados</li><li>Lectura de contratos y documentos</li><li>Preguntas sobre tu negocio, con respuesta</li><li>Nada sale sin tu visto bueno</li></ul><a class="btn" href="#contacto">Pide una demo</a></div></article>
+<article><img src="img/reunion.jpg" alt="Tres profesionales hablan alrededor de una mesa" loading="lazy"><div><small>Nivel 3</small><h3>MCP y API</h3><p>Todo lo de Con agentes, abierto a tus propias herramientas.</p><ul><li>Conexión MCP para tu asistente de IA</li><li>API para tu equipo técnico</li><li>Tus propios agentes y procesos</li><li>Con los permisos de cada usuario</li></ul><a class="btn o" href="#contacto">Pide una demo</a></div></article>
+</div></div></section>
+
+<section class="s" id="cambio"><div class="w sw">
+<div><h2>Cambia de sistema <span class="soft">sin perder un solo dato</span></h2>
+<ol class="steps"><li><div><b>Trabajas como siempre</b><span>Tu sistema actual sigue en marcha mientras Anexa360 recibe los mismos datos de las aseguradoras.</span></div></li><li><div><b>Cargamos tu cartera</b><span>Las veces que haga falta, con un informe que demuestra que no se ha perdido nada.</span></div></li><li><div><b>Cambias cuando los números cuadran</b><span>Tú decides el día.</span></div></li></ol><p style="margin-top:26px"><a class="btn o" href="cambio.html">Cómo es el cambio</a></p></div>
+<div class="shot"><img src="img/firma.jpg" alt="Tres profesionales repasan unos documentos" loading="lazy"><div class="win mig" id="mig"><b>Informe de carga</b><div class="row"><span>Fichas</span><span><b class="num">12.480</b> <span class="b ok">Cuadra</span></span></div><div class="pg"><i></i></div><div class="row"><span>Pólizas</span><span><b class="num">18.930</b> <span class="b ok">Cuadra</span></span></div><div class="pg"><i></i></div><div class="row"><span>Recibos</span><span><b class="num">54.210</b> <span class="b ok">Cuadra</span></span></div><div class="pg"><i></i></div></div></div>
 </div></section>
+
+<section class="s up" id="seguridad"><div class="w">
+<div class="head"><h2>Lo último en ciberseguridad, <span class="soft">para personas y para agentes</span></h2><p>Una correduría guarda datos personales y mueve dinero. La protección forma parte del sistema desde el primer día.</p><p style="font-size:17px"><a class="lnk" href="seguridad.html">Ver la seguridad</a></p></div>
+<div class="secu"><div class="shield warm"><svg viewBox="0 0 420 420" aria-hidden="true"><g fill="none" stroke="#fff"><circle cx="210" cy="210" r="188" opacity=".5"/><circle cx="210" cy="210" r="142" opacity=".75"/><circle cx="210" cy="210" r="96"/></g>
+<g class="o1"><circle cx="210" cy="22" r="9" fill="#FF5B2E"/><circle cx="373" cy="304" r="6" fill="#fff"/></g><g class="o2"><circle cx="68" cy="210" r="8" fill="#111214"/><circle cx="310" cy="310" r="6" fill="#FF5B2E"/></g>
+<circle class="pulse" cx="210" cy="210" r="70" fill="#fff"/><circle cx="210" cy="210" r="70" fill="#fff"/><path d="M210 168l34 13v25c0 24-14 38-34 47-20-9-34-23-34-47v-25z" fill="#111214"/><path d="M195 210l11 11 20-22" fill="none" stroke="#FF5B2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="win log"><span id="lg1">Acceso de un colaborador</span><span class="b ok" id="lg2">Solo su cartera</span></div></div>
+<div class="sg"><div><b>Datos en la Unión Europea</b><p>Alojados en centros de datos europeos, con cortafuegos de aplicación.</p></div><div><b>Cada correduría, separada</b><p>Los datos de cada correduría están aislados de los de las demás.</p></div><div><b>Agentes con límites</b><p>Un agente ve lo mismo que su usuario, y nada más.</p></div><div><b>Todo deja rastro</b><p>Quién cambió qué y cuándo, persona o agente.</p></div><div><b>Cambios con aprobación</b><p>Cambiar una cuenta bancaria de cobro pide una solicitud con su justificante.</p></div><div><b>Alertas de riesgo</b><p>Avisa si una misma cuenta bancaria aparece en tres o más fichas.</p></div></div></div>
+</div></section>
+
+<section class="s end warm" id="contacto"><div class="w">
+<div><h2>Llega en febrero de 2027</h2><p>Cuéntanos cómo es tu correduría y te enseñamos Anexa360 con datos de ejemplo. También puedes escribirnos a <a href="mailto:info@anexa360.com">info@anexa360.com</a>.</p></div>
+<form id="f"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label>Nombre<input name="nombre" minlength="2" maxlength="120" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label class="f">Correduría<input name="correduria" maxlength="160" autocomplete="organization" required></label><label><span>Teléfono <em>(opcional)</em></span><input name="telefono" type="tel" autocomplete="tel"></label><label><span>Nº de pólizas <em>(opcional)</em></span><select name="polizas"><option value="">Elige</option><option>Menos de 2.000</option><option>2.000 a 10.000</option><option>Más de 10.000</option></select></label><label class="f"><span>¿Qué sistema usas hoy? <em>(opcional)</em></span><input name="sistema"></label><label class="f">Mensaje<textarea name="mensaje" rows="3" required minlength="5" maxlength="2500"></textarea></label><label class="f k"><input type="checkbox" required><span>He leído la <a href="privacidad.html">política de privacidad</a>.</span></label><button class="btn f">Enviar</button><small class="f" id="m" role="status">Usaremos tus datos únicamente para responder a tu mensaje. No los compartimos con nadie y puedes pedir que los borremos en cualquier momento.</small></form>
+</div></section>
+
 </main>
-<footer><div class="wrap"><span>© 2026 anexa360</span><span>Madrid · España</span></div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-const SB_URL='https://woqkgfjxbwbrnnqvjkjp.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndvcWtnZmp4Yndicm5ucXZqa2pwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2NjU2NTMsImV4cCI6MjEwNjI0MTY1M30.cGHtpD5dHGh9J7KxQLcvl89VDnfXsLDleCaiRImS_Vw';
-const S={capas:'<rect x="10" y="10" width="44" height="12" rx="6" fill="ACC"/><rect x="10" y="26" width="44" height="12" rx="6" fill="INK"/><rect x="10" y="42" width="44" height="12" rx="6" fill="INK" opacity=".45"/>'};
-const st={sym:'capas'};
-function C(){return {bg:'#07080B',ink:'#F2F2F0',acc:'#FF5B2E',dark:true}}
-/* ---------- cosmos ---------- */
-const N=3200,H=42;
-let renderer,scene,cam,pts,geo,lines,lgeo,group,ready=false;
-const P={cloud:new Float32Array(N*3),spiral:new Float32Array(N*3),net:new Float32Array(N*3),logo:new Float32Array(N*3)};
-const colLogo=new Float32Array(N*3),isAcc=new Uint8Array(N);
-let pairs=[];const labelNames=[];
-const labelEls=[];const labelHubs=[];
-function rnd(a,b){return a+Math.random()*(b-a)}
-function gauss(){return (Math.random()+Math.random()+Math.random()-1.5)/1.5}
-function buildShapes(){
- for(let i=0;i<N;i++){
-  const u=Math.random(),v=Math.random(),th=2*Math.PI*u,ph=Math.acos(2*v-1),r=Math.cbrt(Math.random())*110;
-  P.cloud.set([r*Math.sin(ph)*Math.cos(th),r*Math.sin(ph)*Math.sin(th)*.7,r*Math.cos(ph)-20],i*3);
-  const arm=i%3,rr=Math.pow(Math.random(),.7)*62+2,a=rr*.11+arm*2*Math.PI/3+gauss()*.35;
-  P.spiral.set([Math.cos(a)*rr,gauss()*(6-rr*.06),Math.sin(a)*rr],i*3);
- }
- const hubs=[];for(let k=0;k<H;k++){const y=1-(k/(H-1))*2,rad=Math.sqrt(1-y*y),t=k*2.39996;hubs.push([Math.cos(t)*rad*40,y*34,Math.sin(t)*rad*40])}
- for(let i=0;i<N;i++){const h=hubs[i%H];const s=i<H?0:4.2;P.net.set([h[0]+gauss()*s,h[1]+gauss()*s,h[2]+gauss()*s],i*3)}
- pairs=[];for(let a=0;a<H;a++){const d=hubs.map((h,b)=>[b,(h[0]-hubs[a][0])**2+(h[1]-hubs[a][1])**2+(h[2]-hubs[a][2])**2]).sort((x,y)=>x[1]-y[1]);for(let j=1;j<=3;j++){const b=d[j][0];if(a<b)pairs.push([a,b])}}
-}
-function sampleLogo(cb){
- const c=C(),img=new Image(),sz=160;
- img.onload=()=>{const cv=document.createElement('canvas');cv.width=cv.height=sz;const x=cv.getContext('2d');x.drawImage(img,0,0,sz,sz);
-  const d=x.getImageData(0,0,sz,sz).data,pick=[];
-  for(let y=0;y<sz;y+=1)for(let X=0;X<sz;X+=1){const o=(y*sz+X)*4;if(d[o+3]>40)pick.push([X,y,d[o]>128?1:0])}
-  if(!pick.length)return;
-  const ink=new THREE.Color(c.ink),acc=new THREE.Color(c.acc);
-  for(let i=0;i<N;i++){const p=pick[(Math.random()*pick.length)|0];const s=36/sz;
-   P.logo.set([(p[0]-sz/2)*s+gauss()*.25,-(p[1]-sz/2)*s+gauss()*.25,gauss()*1.2],i*3);isAcc[i]=p[2];
-   const col=p[2]?acc:ink;colLogo.set([col.r,col.g,col.b],i*3)}
-  cb&&cb()};
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${sz}" height="${sz}">${S[st.sym].replaceAll('INK','#000000').replaceAll('ACC','#FF4400')}</svg>`);
-}
-function dotTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.85)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
-function initCosmos(){
- if(!window.THREE)return;
- const cv=document.getElementById('cosmos');
- renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,1000);cam.position.set(0,0,120);
- group=new THREE.Group();scene.add(group);
- buildShapes();
- geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P.cloud),3));
- geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(N*3),3));
- const sizes=new Float32Array(N);for(let i=0;i<N;i++)sizes[i]=i<H?3.2:rnd(.6,1.6);geo.setAttribute('size',new THREE.BufferAttribute(sizes,1));
- const mat=new THREE.ShaderMaterial({uniforms:{tex:{value:dotTex()},op:{value:1}},vertexShader:`attribute float size;varying vec3 vC;void main(){vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=size*(260./-mv.z);gl_Position=projectionMatrix*mv;}`,fragmentShader:`uniform sampler2D tex;uniform float op;varying vec3 vC;void main(){vec4 t=texture2D(tex,gl_PointCoord);gl_FragColor=vec4(vC,t.a*op);}`,transparent:true,depthWrite:false,vertexColors:true});
- pts=new THREE.Points(geo,mat);group.add(pts);
- lgeo=new THREE.BufferGeometry();lgeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pairs.length*6),3));
- lines=new THREE.LineSegments(lgeo,new THREE.LineBasicMaterial({transparent:true,opacity:0}));group.add(lines);
- const L=document.getElementById('labels');labelNames.forEach(n=>{const s=document.createElement('span');s.textContent=n;L.appendChild(s);labelEls.push(s)});
- addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
- renderer.setSize(innerWidth,innerHeight);
- addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
- ready=true;sampleLogo(()=>{});recolor();requestAnimationFrame(tick);
-}
-let mx=0,my=0,sp=0,t0=performance.now();
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const seg=(p,a,b)=>ease(Math.min(1,Math.max(0,(p-a)/(b-a))));
-const baseCol=new Float32Array(N*3);
-function recolor(){if(!ready)return;const c=C(),ink=new THREE.Color(c.ink),acc=new THREE.Color(c.acc);
- for(let i=0;i<N;i++){const col=(i<H||Math.random()<.07)?acc:ink;baseCol.set([col.r,col.g,col.b],i*3)}
- lines.material.color=new THREE.Color(c.acc);pts.material.blending=c.dark?THREE.AdditiveBlending:THREE.NormalBlending;pts.material.needsUpdate=true}
-function tick(now){
- const t=(now-t0)/1000,docH=document.documentElement.scrollHeight-innerHeight,target=docH>0?scrollY/docH:0;
- sp+=(target-sp)*.06;
- const w1=seg(sp,.02,.17),w2=seg(sp,.22,.36),w3=seg(sp,.56,.72);const dim=1-.6*seg(sp,.86,.95);pts.material.uniforms.op.value=dim;
- const pos=geo.attributes.position.array,col=geo.attributes.color.array;
- for(let i=0;i<N*3;i++){let v=P.cloud[i]+(P.spiral[i]-P.cloud[i])*w1;v+=(P.net[i]-v)*w2;v+=(P.logo[i]-v)*w3;pos[i]=v;col[i]=baseCol[i]+(colLogo[i]-baseCol[i])*w3}
- // gentle twinkle drift when not in logo
- const drift=(1-w3);if(drift>0){for(let i=H;i<N;i+=7){pos[i*3+1]+=Math.sin(t*.6+i)*.25*drift}}
- geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true;
- const lp=lgeo.attributes.position.array;pairs.forEach(([a,b],k)=>{for(let j=0;j<3;j++){lp[k*6+j]=pos[a*3+j];lp[k*6+3+j]=pos[b*3+j]}});lgeo.attributes.position.needsUpdate=true;
- const netW=w2*(1-w3);lines.material.opacity=netW*.55;
- const spin=(1-w3);group.rotation.y=spin*(t*.05+sp*4)+mx*.25;group.rotation.x=spin*(.35*w1*(1-w2)+my*.2)+my*.12;
- cam.position.z=120-w2*10*(1-w3)-w3*20;group.position.y=w3*20;
- renderer.render(scene,cam);
- // labels
- const v=new THREE.Vector3();labelHubs.forEach((h,k)=>{v.set(pos[h*3],pos[h*3+1],pos[h*3+2]).applyMatrix4(group.matrixWorld).project(cam);
-  const el=labelEls[k];el.style.left=((v.x+1)/2*innerWidth)+'px';el.style.top=((1-v.y)/2*innerHeight)+'px';el.style.opacity=(v.z<1?netW:0).toFixed(2)});
- requestAnimationFrame(tick)}
-
-
-// sections nav + reveal
-const chs=[...document.querySelectorAll('.chapter')];
-document.getElementById('prog').innerHTML=chs.map(c=>`<a href="#${c.id}"><span>${c.dataset.label}</span><i></i></a>`).join('');
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.2});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('solid',scrollY>40);
- let k=0;chs.forEach((c,i)=>{if(c.getBoundingClientRect().top<innerHeight*.5)k=i});document.querySelectorAll('#prog a').forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true});
-// form
-const form=document.getElementById('form'),msg=document.getElementById('msg'),send=document.getElementById('send');
-form.addEventListener('submit',async e=>{e.preventDefault();msg.className='msg';
- const d=Object.fromEntries(new FormData(form));if(d.website){msg.textContent='Gracias.';return}
- if(!d.name.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim())||d.message.trim().length<5){msg.className='msg err';msg.textContent='Revisa tu nombre, tu email y el mensaje, por favor.';return}
- send.disabled=true;send.textContent='Enviando…';
- try{const r=await fetch(SB_URL+'/rest/v1/rpc/contact_submit',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_name:d.name,p_email:d.email,p_company:d.company||'',p_message:d.message,p_source:location.hostname||'local'})});
-  if(r.ok){form.reset();msg.className='msg ok';msg.textContent='¡Gracias! Hemos recibido tu mensaje y te escribiremos pronto.'}
-  else{msg.className='msg err';msg.textContent='No se ha podido enviar. Inténtalo de nuevo en un momento.'}}
- catch(_){msg.className='msg err';msg.textContent='Sin conexión. Inténtalo de nuevo en un momento.'}
- send.disabled=false;send.textContent='Enviar'});
-initCosmos();dispatchEvent(new Event('scroll'));
-</script>
+<footer><div class="w"><div class="fg"><div><svg class="logo" viewBox="-2 38 450 64" role="img" aria-label="anexa360"><use href="#logo"/></svg><p style="margin-top:18px;font-size:15px">El sistema central de tu correduría, con agentes que trabajan dentro.</p><a href="mailto:info@anexa360.com" style="margin-top:8px">info@anexa360.com</a></div>
+<div><b>Producto</b><a href="clientes-y-polizas.html">Clientes y pólizas</a><a href="recibos-y-cobros.html">Recibos y cobros</a><a href="comisiones-y-cierre.html">Comisiones y cierre</a><a href="siniestros.html">Siniestros</a></div><div><b>&nbsp;</b><a href="colaboradores.html">Colaboradores</a><a href="venta.html">Venta</a><a href="mensajes.html">Mensajes</a><a href="rentabilidad.html">Rentabilidad</a></div>
+<div><b>Anexa360</b><a href="agentes.html">Agentes</a><a href="integraciones.html">Integraciones</a><a href="planes.html">Planes</a><a href="cambio.html">Cambiar de sistema</a><a href="seguridad.html">Seguridad</a><a href="contacto.html">Contacto</a></div><div><b>Legal</b><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></div></div>
+<small>© 2026 ANEXA360 INSURTECH, S.L.</small><small>Pantallas ilustrativas con datos inventados. Las marcas y los logotipos pertenecen a sus titulares.</small></div></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>
