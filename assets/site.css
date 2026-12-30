@@ -308,7 +308,7 @@ footer .fg{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:34px;margi
 
 .v7 .btn.o{background:#0006;color:#fff;border-color:#fff9}.v7 .btn.o:hover{background:#fff2}.hd7 .cta{justify-content:flex-start;align-items:center}.hd7 .btn{min-height:54px}
 @media(max-width:700px){.hd7 .cta{gap:8px}.hd7 .btn{min-height:50px;font-size:15.5px}.hd7 .btn.o{padding:0 18px}}
-.ar{gap:14px;padding:0 7px 0 24px}.ar i{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;transition:transform .3s}.ar:hover i{transform:translateX(3px)}
+.v7 .ar{gap:14px;padding:0 7px 0 24px}.v7 .ar i{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;transition:transform .3s}.v7 .ar:hover i{transform:translateX(3px)}
 @media(max-width:700px){.hd7{bottom:54px}#ps7{right:14px;bottom:9px;padding:5px 14px}.eg7{bottom:16px}}
 @media(max-width:374px){.ct7{top:16%}.hd7 .btn{font-size:14.5px}.hd7 .ar{gap:9px;padding-left:17px}.hd7 .btn.o{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){.v7 *,.v7 *::before,.v7 *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}}

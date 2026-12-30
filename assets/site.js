@@ -195,7 +195,7 @@ const tx7=$('#tx7'),TX=tx7.textContent;let ty7;let s=0,tm,off=calm,see=false,raf
 const cnt=k=>{n7.textContent=k;b7.style.width=k/4.28+'%'};
 const go=k0=>{const [i,c,ms]=S[k0],run=!off&&see;s=k0;v.dataset.s=i;v.classList.toggle('sm7',i>0||c==2);film(c,run);cur=c;clearTimeout(tm);cancelAnimationFrame(raf);clearInterval(ty7);if(i==1&&run){let k=0;tx7.textContent='';ty7=setInterval(()=>{tx7.textContent=TX.slice(0,k+=2);if(k>=TX.length)clearInterval(ty7)},45)}else tx7.textContent=TX;if(i<3||i==5)cnt(0);plat(i==5);if(i==4)cnt(428);if(i==3){const z=performance.now()+1100;const f=w=>{const k=Math.min(1,Math.max(0,(w-z)/2300));cnt(Math.round(428*(1-(1-k)**2)));if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}if(run)tm=setTimeout(()=>go((k0+1)%S.length),ms)};v._go=i=>{off=false;see=true;go(i);clearTimeout(tm)};
 const lab=()=>{ps.textContent=off?t('Reproducir','Play'):t('Pausar','Pause');ps.setAttribute('aria-pressed',off)};lab();ps.onclick=()=>{off=!off;lab();if(off){clearTimeout(tm);vs.forEach(e=>e.pause())}else{see=true;go((s+1)%S.length)}};
-vs[3].classList.add('on');if(calm)go(S.findIndex(x=>x[0]==2));else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();load()}},{rootMargin:'1200px'}).observe(v);
+vs[3].classList.add('on');if(calm)go(1);else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();load()}},{rootMargin:'1200px'}).observe(v);
 new IntersectionObserver(e=>{see=e[0].isIntersecting;if(see&&!off)go(s);else{clearTimeout(tm);vs.forEach(e=>e.pause())}},{threshold:.3}).observe(v)
 })();
 
