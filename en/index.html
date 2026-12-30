@@ -62,6 +62,33 @@
 <div class="nx9"><button type="button" id="pv9" aria-label="Previous">←</button><button type="button" id="nx9" aria-label="Next">→</button><span>Sample data</span></div>
 </div></section>
 
+<section class="s sor" id="sistema"><div class="w">
+<div class="head"><h2>Every piece of data, joined up, <span class="soft">with agents working inside</span></h2><p>Agents move between them, prepare the work and ask for your approval.</p></div>
+<div id="sor" class="so" aria-hidden="true"><div class="ti"><b>Clients</b><small>1,320 records</small></div><div class="ti"><b>Policies</b><small>2,148 active</small></div><div class="ti"><b>Receipts</b><small>4 to solve</small></div><div class="ti"><b>Commissions</b><small>2 differences</small></div><div class="ti"><b>Claims</b><small>5 to attend</small></div><div class="ti"><b>Messages</b><small>3 to answer</small></div><div class="ti"><b>Collaborators</b><small>4 active</small></div><div class="ti"><b>Accounting</b><small>January, ready</small></div></div>
+
+</div></section>
+
+<section class="s" id="conexiones"><div class="w">
+<div class="head"><h2>Everything that comes in, <span class="soft">connected and in its place</span></h2><p>Insurers through CIMA and TIREA, WhatsApp, email and your agents all end up on the right receipt or claim. And the accounts come out ready for Holded or your accounting software. <a class="lnk" href="integrations.html">See the integrations</a></p></div>
+<div class="net warm"><svg id="net" role="img" aria-label="CIMA, TIREA, WhatsApp, Google, Outlook and your agents flow into Anexa360 and come out sorted into policies, receipts, claims, commissions, profitability and accounting"></svg>
+<div class="story"><span id="sa">WhatsApp photo</span><svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="#FF5B2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5H20M16 1L20 5L16 9"/></svg><b id="sb">Added to Lucía Martín’s claim</b></div></div>
+
+<p class="with">Works with the tools you already use</p><ul class="apps"><li><img src="../img/logos/tirea.png" alt="">TIREA</li><li><img src="../img/logos/holded.png" alt="">Holded</li><li><img src="../img/logos/sage.svg" alt="">Sage</li><li><img src="../img/logos/whatsapp.svg" alt="">WhatsApp</li><li><img src="../img/logos/gmail.svg" alt="">Gmail</li><li><img src="../img/logos/google.svg" alt="">Google</li><li><img src="../img/logos/gcalendar.svg" alt="">Google Calendar</li><li><img src="../img/logos/gdrive.svg" alt="">Google Drive</li><li><img src="../img/logos/microsoft.svg" alt="">Microsoft</li><li><img src="../img/logos/outlook.svg" alt="">Outlook</li><li><img src="../img/logos/teams.svg" alt="">Teams</li><li><img src="../img/logos/excel.svg" alt="">Excel</li></ul>
+</div></section>
+
+<section class="s up" id="agentes"><div class="w">
+<div class="head"><h2>We secure your data, <span class="soft">we get tasks done</span></h2><p>You ask for something, the agent follows the steps and stops where your approval is needed. <a class="lnk" href="agents.html">See the agents</a></p></div>
+<div class="agents">
+<div class="flow warm"><div class="win" id="flow"><p class="ask">Review the January settlements and prepare the claims to insurers</p>
+<ul class="st"><li><i>✓</i><span>Read the statements</span><small>3 files</small></li><li><i>✓</i><span>Compare with what was agreed</span><small>428 receipts</small></li><li><i>✓</i><span>Pick out the differences</span><small>2 found</small></li><li><i>✓</i><span>Draft the claims</span><small>2 drafts</small></li></ul>
+<div class="okb"><b>Needs your approval</b><p>2 claims to Insurer North for €52.90.</p><div><span class="act k">Approve and send</span><span class="act">Review first</span></div></div></div></div>
+<div class="col"><div class="mini"><h3>MCP connection</h3><p>Connect your own AI assistant to Anexa360, with your user’s permissions.</p><pre><b>You</b>  Which receipts are still returned?
+<b>AI</b>  There are 2, for €996.50. The oldest is Lucía Martín’s.</pre></div>
+<div class="mini"><h3>API</h3><p>For technical teams that want to connect their own tools.</p><pre><b>GET</b> /receipts?status=returned
+<b>200</b> { "total": 2, "amount": "996.50" }</pre></div></div>
+</div>
+</div></section>
+
 <section class="cu9" id="cambio"><div class="w">
 <div><h2>Your book, counted before and after.</h2><p>You switch when the numbers match. With a report that proves it.</p><p>Meanwhile, your current system keeps running.</p><a class="btn wh7" href="switching.html">How switching works</a></div>
 <div id="rec9"><table><caption>Load report, with sample data</caption><thead><tr><th></th><th>Your system</th><th>Anexa360</th><th></th></tr></thead><tbody><tr><th scope="row">Records</th><td>12,480</td><td data-c="12480">12,480</td><td><span>Matches</span></td></tr><tr><th scope="row">Policies</th><td>18,930</td><td data-c="18930">18,930</td><td><span>Matches</span></td></tr><tr><th scope="row">Receipts</th><td>54,210</td><td data-c="54210">54,210</td><td><span>Matches</span></td></tr></tbody></table></div>
@@ -74,10 +101,6 @@
 <div class="pg2"><div><div class="ph0"><b>Margin by</b><div class="seg" id="dim"><button aria-pressed="true">Line</button><button aria-pressed="false">Insurer</button><button aria-pressed="false">Collaborator</button><button aria-pressed="false">Client</button></div></div><div id="bars"></div><p class="tg"><i></i>Your target margin: 12%</p></div>
 <div><div class="lg"><b>Income by month, in euros</b><span><i></i>This year</span><span><i class="g"></i>Last year</span></div><svg id="cols" viewBox="0 0 480 262" role="img" aria-label="Income for each month compared with last year, 12.9 percent more in total"></svg></div></div>
 </div></div></div></section>
-
-<section class="s up" id="conexiones"><div class="w co9">
-<div><h2>It connects to what you already use</h2><p>Insurers, through CIMA and TIREA. WhatsApp, email and calendar. And the accounts, ready for Holded or your accounting software.</p><p>Have your own agent? It comes in through MCP or API, with its user’s permissions. <a class="lnk" href="integrations.html">See the integrations</a></p></div>
-<ul class="apps"><li><img src="../img/logos/tirea.png" alt="">TIREA</li><li><img src="../img/logos/holded.png" alt="">Holded</li><li><img src="../img/logos/sage.svg" alt="">Sage</li><li><img src="../img/logos/whatsapp.svg" alt="">WhatsApp</li><li><img src="../img/logos/gmail.svg" alt="">Gmail</li><li><img src="../img/logos/google.svg" alt="">Google</li><li><img src="../img/logos/gcalendar.svg" alt="">Google Calendar</li><li><img src="../img/logos/gdrive.svg" alt="">Google Drive</li><li><img src="../img/logos/microsoft.svg" alt="">Microsoft</li><li><img src="../img/logos/outlook.svg" alt="">Outlook</li><li><img src="../img/logos/teams.svg" alt="">Teams</li><li><img src="../img/logos/excel.svg" alt="">Excel</li></ul></div></section>
 
 <section class="pin29 warm" id="corredores"><div class="stick29"><p id="sen9">The first agentic system created by brokers</p></div></section>
 
